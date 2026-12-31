@@ -5,40 +5,43 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400..700;1,400..700&display=swap">
 <style>
-/* House style for every issue: the same margin on all four sides, set once as body padding. Text and graphics fill their column, and every two-column row splits at the same place. black on white only, in dark mode too. No other colours or greys. Google Sans throughout. Emphasis is bold, italic or underline. */
-:root{color-scheme:only light;--bg:#fff;--ink:#000}
+/* House style for every issue: the same margin on all four sides, set once as body padding. Text and graphics fill their column, and every two-column row splits at the same place. soft black on white by default, and the reverse when the reader presses Dark mode. No other colours. Google Sans throughout. Emphasis is bold, italic or underline. */
+:root{color-scheme:only light;--bg:#fff;--ink:#2b2b2b}
+:root[data-mode=dark]{color-scheme:only dark;--bg:#121212;--ink:#e8e8e8}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;padding:clamp(20px,4vw,48px);background:var(--bg);color:var(--ink);font:17px/1.6 "Google Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.ui{font-family:"Google Sans",system-ui,sans-serif}
-a{color:#000;text-underline-offset:3px}a:focus-visible{outline:3px solid #000;outline-offset:3px}
+a{color:var(--ink);text-underline-offset:3px}a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 p{margin:0 0 .8em}
-.lead .w{border-bottom:2px solid #000}
+.lead .w{border-bottom:2px solid var(--ink)}
 .mast{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding-bottom:20px;line-height:1.2;font-size:16px}
 .mast b{font-weight:700}
 .hero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 56px;padding-block:20px 48px;align-items:start}
 h1{font-size:clamp(33px,5vw,52px);line-height:1.05;font-weight:700;margin:0 0 20px;letter-spacing:-.02em;text-wrap:balance}
 .dots{display:grid;grid-template-columns:repeat(20,1fr);gap:clamp(5px,.7vw,10px);padding-top:6px}
-.dots i,.key i{aspect-ratio:1;border-radius:50%;background:#000;border:2px solid #000}.dots .r,.key .r{background:#fff}.dots .u,.key .u{background:#fff;border:0;display:grid;place-items:center}.u::after{content:"";width:34%;aspect-ratio:1;border-radius:50%;background:#000}.key i{display:inline-block;width:15px;margin-right:7px;vertical-align:-2px}.key .u{display:inline-grid}
-.key{display:flex;justify-content:space-between;gap:6px 16px;margin:18px 0 6px;font-size:16px}.key span{white-space:nowrap}.key b{display:block;font-size:26px;line-height:1.1;font-weight:700}
+.dots i,.key i{aspect-ratio:1;border-radius:50%;background:var(--ink);border:2px solid var(--ink)}.dots .r,.key .r{background:var(--bg)}.dots .u,.key .u{background:var(--bg);border:0;display:grid;place-items:center}.u::after{content:"";width:34%;aspect-ratio:1;border-radius:50%;background:var(--ink)}.key i{display:inline-block;width:15px;margin-right:7px;vertical-align:-2px}.key .u{display:inline-grid}
+.key{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;margin:18px 0 6px;font-size:16px}.key span{white-space:nowrap;flex:none}.key b{display:block;font-size:26px;line-height:1.1;font-weight:700}
 .note{font-size:14px;line-height:1.5}
 section{padding-block:52px 12px}
 h2{font-size:clamp(27px,3.6vw,38px);line-height:1.1;font-weight:700;margin:0 0 8px;letter-spacing:-.01em}
 h3{font-size:20px;line-height:1.28;font-weight:600;margin:0 0 8px;text-wrap:pretty}
 .in{font-style:italic}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px;margin-top:24px}
-.three p{margin:0}.three strong{display:block;font:700 clamp(32px,4vw,42px)/1.1 "Google Sans",system-ui,sans-serif;color:#000}
-article{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 56px;padding-block:26px;border-top:1px solid #000}
+.three p{margin:0}.three strong{display:block;font:700 clamp(32px,4vw,42px)/1.1 "Google Sans",system-ui,sans-serif;color:var(--ink)}
+article{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 56px;padding-block:26px;border-top:1px solid var(--ink)}
 article p:last-child{margin:0}
 .src{font-size:15px;line-height:1.5;font-style:italic;margin:0}
 .care{font-size:16px;font-style:italic}.care b{font-weight:600}
 h4{font:700 22px/1.2 "Google Sans",system-ui,sans-serif;margin:36px 0 14px}
 footer{margin-top:56px;line-height:1.3}
-footer p{margin:0 0 6px}footer p:last-child{margin:0}.prev{padding-block:22px;margin-bottom:22px;border-block:2px solid #000}
+footer p{margin:0 0 6px}footer p:last-child{margin:0}.prev{padding-block:22px;margin-bottom:22px;border-block:2px solid var(--ink)}
 @media(max-width:1000px){.dots{grid-template-columns:repeat(14,1fr)}.key{font-size:14px;gap:10px;line-height:1.35}.key i{width:12px;margin-right:5px}}
 @media(max-width:760px){.hero,article,.three{grid-template-columns:minmax(0,1fr)}section{padding-top:40px}}
-</style></head><body>
+#mode{font:inherit;color:inherit;background:none;border:0;padding:12px 0;margin:-12px 0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}#mode:focus-visible{outline:3px solid var(--ink)}.mast span{display:flex;flex-wrap:wrap;gap:4px 24px}
+</style>
+<script>try{if(localStorage.getItem("mode")==="dark")document.documentElement.dataset.mode="dark"}catch(e){}</script></head><body>
 <header class="lead"><div class="w">
-<div class="mast ui"><b>This week in global health</b><span>Issue 1, 22 to 31 December 2026</span></div>
+<div class="mast ui"><b>This week in global health</b><span>Issue 1, 22 to 31 December 2026 <button id="mode" type="button">Dark mode</button></span></div>
 <div class="hero"><div>
 <h1>Ebola has now killed more than 7,000 people in DR Congo</h1>
 <p>The Bundibugyo outbreak has passed 14,000 confirmed cases. All 55 new cases on 28 December were in Ituri and North Kivu, where violence is holding back the response. Four other provinces have gone 42 days without a case, <a href="https://news.un.org/en/story/2026/12/1169090">UN News reported on 30 December</a>.</p>
@@ -70,6 +73,8 @@ footer p{margin:0 0 6px}footer p:last-child{margin:0}.prev{padding-block:22px;ma
 
 <script>{
 const $=i=>document.getElementById(i);
+const root=document.documentElement,label=()=>{$('mode').textContent=root.dataset.mode==='dark'?'Light mode':'Dark mode'};
+$('mode').onclick=()=>{const d=root.dataset.mode!=='dark';if(d)root.dataset.mode='dark';else delete root.dataset.mode;try{localStorage.setItem('mode',d?'dark':'light')}catch(e){}label()};label();
 $('dots').innerHTML=Array.from({length:140},(_,i)=>`<i class="${i<70?'':i<110?'r':'u'}"></i>`).join('');
 const news=[
 ['A think-tank asks India to judge clean air by health','Health Policy Watch, 28 December','https://healthpolicy-watch.news/new-proposal-puts-health-at-the-heart-of-indias-national-clean-air-programme/','The first National Clean Air Programme ended in March 2026, and 67% of its money went on road dust. The Sustainable Futures Collective wants the next one to start with the sources closest to people, such as household fuel, transport and waste burning, and to track the PM2.5 people actually breathe. Air pollution is linked to over two million early deaths a year in India.'],
